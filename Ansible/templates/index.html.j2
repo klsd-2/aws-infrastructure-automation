@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AWS Infrastructure Automation</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f3f6fb; color: #172033; }
+    main { max-width: 760px; margin: 10vh auto; padding: 36px; background: white; border-radius: 14px; box-shadow: 0 8px 30px #17203318; }
+    h1 { color: #155eef; } li { margin: 10px 0; }
+    .status { display: inline-block; padding: 8px 12px; background: #dcfae6; color: #067647; border-radius: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="status">Application running</span>
+    <h1>AWS Infrastructure Automation</h1>
+    <p>Deployed using Terraform, Ansible and CI/CD automation.</p>
+    <ul>
+      <li>Infrastructure as Code: Terraform</li>
+      <li>Configuration Management: Ansible</li>
+      <li>Compute: Amazon EC2</li>
+      <li>Load Balancing: Application Load Balancer</li>
+      <li>Database tier: Amazon RDS PostgreSQL (private)</li>
+    </ul>
+    <p>Environment: {{ ansible_facts['distribution'] }} {{ ansible_facts['distribution_version'] }}</p>
+  </main>
+</body>
+</html>
