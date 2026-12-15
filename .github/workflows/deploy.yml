@@ -1,0 +1,63 @@
+name: Deploy AWS Infrastructure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: aws-lab
+    defaults:
+      run:
+        working-directory: terraform
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Initialize
+        run: terraform init
+        env:
+          TF_VAR_key_name: ${{ vars.TF_VAR_key_name }}
+          TF_VAR_admin_cidr: ${{ vars.TF_VAR_admin_cidr }}
+          TF_VAR_db_password: ${{ secrets.TF_VAR_db_password }}
+
+      - name: Validate
+        run: |
+          terraform fmt -check -recursive
+          terraform validate
+        env:
+          TF_VAR_key_name: ${{ vars.TF_VAR_key_name }}
+          TF_VAR_admin_cidr: ${{ vars.TF_VAR_admin_cidr }}
+          TF_VAR_db_password: ${{ secrets.TF_VAR_db_password }}
+
+      - name: Plan
+        run: terraform plan -out=tfplan
+        env:
+          TF_VAR_key_name: ${{ vars.TF_VAR_key_name }}
+          TF_VAR_admin_cidr: ${{ vars.TF_VAR_admin_cidr }}
+          TF_VAR_db_password: ${{ secrets.TF_VAR_db_password }}
+
+      - name: Apply reviewed workflow plan
+        run: terraform apply -auto-approve tfplan
+        env:
+          TF_VAR_key_name: ${{ vars.TF_VAR_key_name }}
+          TF_VAR_admin_cidr: ${{ vars.TF_VAR_admin_cidr }}
+          TF_VAR_db_password: ${{ secrets.TF_VAR_db_password }}
+
+      - name: Show application URL
+        run: terraform output -raw alb_url
