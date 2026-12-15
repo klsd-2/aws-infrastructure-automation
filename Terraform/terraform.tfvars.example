@@ -1,0 +1,13 @@
+aws_region   = "ap-south-1"
+project_name = "devops-automation"
+environment  = "dev"
+
+key_name   = "REPLACE_WITH_EXISTING_EC2_KEY_PAIR"
+admin_cidr = "203.0.113.10/32"
+
+instance_type    = "t3.micro"
+db_instance_class = "db.t3.micro"
+
+# Replace with a strong lab password. Do not commit your real terraform.tfvars.
+db_password = "REPLACE_WITH_A_STRONG_PASSWORD"
+enable_nat_gateway = true
